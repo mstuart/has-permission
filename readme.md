@@ -1,19 +1,53 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="has-permission — Check and assert Node.js Permission Model permissions at runtime" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="has-permission — Check and assert Node.js Permission Model permissions at runtime"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Check and assert Node.js Permission Model permissions at runtime</strong></p>
+<p align="center">
+  <strong
+    >Check and assert Node.js Permission Model permissions at runtime</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/has-permission/actions/workflows/main.yml"><img src="https://github.com/mstuart/has-permission/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/has-permission"><img src="https://img.shields.io/npm/v/has-permission?label=npm" alt="npm"></a>
-  <a href="https://deepwiki.com/mstuart/has-permission"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/has-permission"><img src="https://socket.dev/api/badge/npm/package/has-permission" alt="Socket"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node 20+">
+  <a href="https://github.com/mstuart/has-permission/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/has-permission/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/has-permission"
+    ><img
+      src="https://img.shields.io/npm/v/has-permission?label=npm"
+      alt="npm"
+    ></a
+  >
+  <a href="https://deepwiki.com/mstuart/has-permission"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/has-permission"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/has-permission"
+      alt="Socket"
+    ></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg"
+    alt="Node 20+"
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,23 +57,26 @@ npm install has-permission
 ## Usage
 
 ```js
-import hasPermission, {assertPermission, PermissionError} from 'has-permission';
+import hasPermission, {
+  assertPermission,
+  PermissionError,
+} from "has-permission";
 
 // Check if file system read is allowed
-if (hasPermission('fs.read', '/tmp')) {
-	console.log('Can read /tmp');
+if (hasPermission("fs.read", "/tmp")) {
+  console.log("Can read /tmp");
 }
 
 // Assert a permission or throw
-assertPermission('fs.write', '/var/log');
+assertPermission("fs.write", "/var/log");
 
 // Catch permission errors
 try {
-	assertPermission('child');
+  assertPermission("child");
 } catch (error) {
-	if (error instanceof PermissionError) {
-		console.log(error.scope); // 'child'
-	}
+  if (error instanceof PermissionError) {
+    console.log(error.scope); // 'child'
+  }
 }
 ```
 
