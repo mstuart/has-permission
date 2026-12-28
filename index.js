@@ -9,9 +9,10 @@ export class PermissionError extends Error {
 	@param {string} [reference] - The optional reference (e.g., file path, URL).
 	*/
   constructor(scope, reference) {
-    const message = reference
-      ? `Permission denied: ${scope} for '${reference}'`
-      : `Permission denied: ${scope}`;
+    const message =
+      reference === undefined
+        ? `Permission denied: ${scope}`
+        : `Permission denied: ${scope} for '${reference}'`;
 
     super(message);
     this.name = "PermissionError";

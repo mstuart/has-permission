@@ -113,6 +113,12 @@ test("PermissionError message includes scope and reference", (t) => {
   t.is(error.message, "Permission denied: fs.read for '/etc/passwd'");
 });
 
+test("PermissionError message includes an empty string reference", (t) => {
+  const error = new PermissionError("fs.read", "");
+  t.is(error.reference, "");
+  t.is(error.message, "Permission denied: fs.read for ''");
+});
+
 test("PermissionError is an instance of Error", (t) => {
   const error = new PermissionError("fs.read");
   t.true(error instanceof Error);
